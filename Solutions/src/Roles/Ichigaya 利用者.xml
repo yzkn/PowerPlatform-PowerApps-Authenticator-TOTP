@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Role id="{3b6e343a-1cad-5f39-8149-d22a1eda90c4}" name="Ichigaya 利用者" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <RolePrivileges>
+    <RolePrivilege name="prvCreateya_SecretKey" level="Basic" />
+    <RolePrivilege name="prvDeleteya_SecretKey" level="Basic" />
+    <RolePrivilege name="prvReadya_SecretKey" level="Basic" />
+    <RolePrivilege name="prvWriteya_SecretKey" level="Basic" />
+  </RolePrivileges>
+</Role>

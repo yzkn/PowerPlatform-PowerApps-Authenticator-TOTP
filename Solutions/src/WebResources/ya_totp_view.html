@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>認証コード</title>
+<style>
+body { margin: 0; padding: 8px 4px; font-family: "Segoe UI", Meiryo, sans-serif; font-size: 14px; color: #242424; background: #fff; }
+#panel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+[hidden] { display: none !important; }
+#code { font-size: 32px; font-weight: 600; letter-spacing: 4px; font-variant-numeric: tabular-nums; }
+#time { display: flex; align-items: center; gap: 8px; }
+#left { width: 120px; accent-color: #0f6cbd; }
+#seconds { min-width: 5em; font-variant-numeric: tabular-nums; }
+button { font: inherit; padding: 6px 16px; border: 1px solid #616161; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; }
+button:hover { background: #f5f5f5; }
+button:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 2px; }
+#message { margin: 0; }
+</style>
+</head>
+<body>
+<p id="message">読み込んでいます。</p>
+<div id="panel" hidden>
+  <output id="code" aria-label="認証コード" aria-live="off"></output>
+  <button type="button" id="copy">コピー</button>
+  <div id="time"><progress id="left" aria-label="コードが切り替わるまでの時間"></progress><span id="seconds"></span></div>
+  <span id="status" role="status"></span>
+</div>
+</body>
+</html>
