@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FieldSecurityProfiles xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FieldSecurityProfile name="Ichigaya 秘密鍵の利用" description="列「Key」（TOTP の秘密鍵）を読み書きできるようにする。読める行は、セキュリティ ロールで自分の行に限る" fieldsecurityprofileid="{931495c9-b15b-566e-a3bd-c7c03c841758}">
+    <FieldPermissions>
+      <FieldPermission>
+        <EntityName>ya_secretkey</EntityName>
+        <AttributeName>ya_key</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+    </FieldPermissions>
+  </FieldSecurityProfile>
+</FieldSecurityProfiles>
