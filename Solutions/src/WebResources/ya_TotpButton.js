@@ -63,14 +63,34 @@ var TotpButton = window.TotpButton || {};
         return String((mac.getUint32(offset) & 0x7fffffff) % Math.pow(10, options.digits)).padStart(options.digits, '0');
     };
 
+    // getContentWindow() は、中の HTML を読み込み終える前に返ることがあるので、要素がそろうまで待つ
+    const openView = async function (control) {
+        for (let i = 0; i < 100; i++) {
+            const view = await control.getContentWindow();
+            if (view && view.document && view.document.readyState !== 'loading' && view.document.getElementById('status')) { return view; }
+            await new Promise(function (resolve) { window.setTimeout(resolve, 100); });
+        }
+        return null;
+    };
+
     const start = async function (formContext) {
         stop();
         const run = _run;
         const control = formContext.getControl(VIEW);
         const attribute = formContext.getAttribute('ya_key');
         if (!control || !attribute) { return; }
-        const view = await control.getContentWindow();
+        const view = await openView(control);
         if (run !== _run || !view) { return; }
+
+        // フォームを離れたら止める。フォームが描画し直されて表示部だけが読み込み直されたときは、つなぎ直す
+        view.addEventListener('pagehide', function () {
+            if (run !== _run) { return; }
+            stop();
+            const stopped = _run;
+            window.setTimeout(function () {
+                if (stopped === _run) { start(formContext).catch(function () { }); }
+            }, 500);
+        }, { once: true });
 
         const doc = view.document;
         const el = function (id) { return doc.getElementById(id); };
@@ -121,7 +141,6 @@ var TotpButton = window.TotpButton || {};
             el('left').value = left;
             el('seconds').textContent = '残り ' + left + ' 秒';
         };
-        view.addEventListener('pagehide', function () { if (run === _run) { stop(); } }, { once: true });
         try {
             await tick();
         } catch (e) {
